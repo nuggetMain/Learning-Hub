@@ -1,22 +1,69 @@
-# .NET
-**/bin/
-**/obj/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Visual Studio / Rider
 .vs/
+.idea/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# .NET
+*.dll
+*.exe
+*.pdb
 *.cache
-# Local data and backups
+*.log
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+
+# Test results
+TestResults/
+coverage/
+coverage.*
+
+# SQLite local databases
 *.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
-/Backups/
-# IDE / OS
-.idea/
-.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.swp
+*~
+
+# OS
 .DS_Store
 Thumbs.db
-# Build output
-/publish/
-/dist/
+desktop.ini
+
+# Local backups
+backup-*/
+backup-ui-*/
+backup-before-recovery/
+
+# Publish
+publish/
+artifacts/
