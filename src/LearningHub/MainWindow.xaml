@@ -47,7 +47,7 @@
          <StackPanel>
           <DockPanel><TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBlock Text="{Binding StatusLabel}" DockPanel.Dock="Right" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"/></DockPanel>
           <TextBlock Text="{Binding LevelLine}" Foreground="{DynamicResource MutedTextBrush}" Margin="0,8,0,14"/>
-          <ProgressBar Value="{Binding ProgressPercent}" Maximum="100" Height="6" Background="{DynamicResource ProgressTrackBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"/>
+          <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Background="{DynamicResource ProgressTrackBrush}" Foreground="{DynamicResource AccentBrush}" BorderThickness="0"/>
           <DockPanel Margin="0,9,0,0"><TextBlock Text="{Binding ProgressLabel}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"/><TextBlock Text="Открыть программу →" DockPanel.Dock="Right" Foreground="{DynamicResource AccentBrush}" FontSize="11"/></DockPanel>
          </StackPanel>
         </Border>

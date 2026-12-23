@@ -1,0 +1,22 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+# Local data and backups
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+/Backups/
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Build output
+/publish/
+/dist/
