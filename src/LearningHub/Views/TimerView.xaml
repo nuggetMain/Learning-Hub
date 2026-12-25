@@ -1,0 +1,38 @@
+<UserControl x:Class="LearningHub.Views.TimerView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LearningHub.ViewModels">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <TextBlock Text="Фокус и продуктивность" Style="{StaticResource SectionTitleStyle}"/>
+
+            <Border Style="{StaticResource CardStyle}" Padding="30">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="ТЕКУЩАЯ СЕССИЯ"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="25:00"
+                               FontSize="56"
+                               FontWeight="Light"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               Margin="0,15"/>
+                    <TextBlock Text="Время для сосредоточенной работы"
+                               Style="{StaticResource MutedTextStyle}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Управление таймером будет добавлено позже."
+                               Style="{StaticResource MutedTextStyle}"
+                               FontSize="11"
+                               Margin="0,15,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,14,0,0">
+                <TextBlock Text="История учебных сессий будет отображаться здесь."
+                           Style="{StaticResource MutedTextStyle}"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

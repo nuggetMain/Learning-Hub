@@ -1,0 +1,24 @@
+<UserControl x:Class="LearningHub.Views.CalendarView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LearningHub.ViewModels">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <TextBlock Text="Календарь обучения" Style="{StaticResource SectionTitleStyle}"/>
+
+            <Border Style="{StaticResource CardStyle}" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Календарь"
+                               FontSize="22"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock Text="Здесь будет календарная сетка с занятиями, дедлайнами и учебными событиями."
+                               Style="{StaticResource MutedTextStyle}"
+                               Margin="0,10,0,0"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,7 +1,7 @@
-
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LearningHub.Data;
+using LearningHub.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -11,7 +11,24 @@ namespace LearningHub.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     [ObservableProperty]
-    private string pageTitle = "Главная";
+    [NotifyPropertyChangedFor(nameof(PageTitle))]
+    private PageId currentPage = PageId.Home;
+
+    public string PageTitle => CurrentPage switch
+    {
+        PageId.Home => "Главная",
+        PageId.Directions => "Мои направления",
+        PageId.Course => "Учебная программа",
+        PageId.Schedule => "Расписание",
+        PageId.Calendar => "Календарь",
+        PageId.Workload => "Занятость",
+        PageId.Materials => "Учебные материалы",
+        PageId.Library => "Библиотека ресурсов",
+        PageId.Timer => "Таймер занятий",
+        PageId.Statistics => "Статистика",
+        PageId.Settings => "Настройки",
+        _ => throw new InvalidOperationException()
+    };
 
     [ObservableProperty]
     private string searchText = "";
@@ -21,6 +38,9 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private DirectionCardViewModel? selectedDirection;
+
+    [ObservableProperty]
+    private string selectedTheme = "Тёмно-синяя";
 
     public ObservableCollection<DirectionCardViewModel> Directions { get; } = new();
 
@@ -34,10 +54,15 @@ public partial class MainViewModel : ObservableObject
         "Приостановлены"
     };
 
+    public IEnumerable<string> AvailableThemes => ThemeService.Names;
+
     public MainViewModel()
     {
+        selectedTheme = ThemeService.Restore();
         _ = LoadDirectionsAsync();
     }
+
+    partial void OnSelectedThemeChanged(string value) => ThemeService.Select(value);
 
     partial void OnSearchTextChanged(string value)
     {
@@ -53,8 +78,13 @@ public partial class MainViewModel : ObservableObject
     {
         try
         {
+            AppLogger.LogInformation("Loading directions started.");
+
             if (App.Services is null)
+            {
+                AppLogger.LogError("App.Services is null.");
                 return;
+            }
 
             await using var db =
                 await App.Services.DbFactory.CreateDbContextAsync();
@@ -72,12 +102,14 @@ public partial class MainViewModel : ObservableObject
                     Directions.Add(new DirectionCardViewModel(item));
 
                 RefreshFilteredDirections();
+
+                AppLogger.LogInformation(
+                    $"Directions loaded: {Directions.Count}; filtered: {FilteredDirections.Count}.");
             });
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine(
-                $"Не удалось загрузить направления: {ex}");
+            AppLogger.LogError("Failed to load directions.", ex);
         }
     }
 
@@ -114,44 +146,19 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SelectDirection(DirectionCardViewModel? direction)
+    private void Navigate(PageId destination)
     {
-        if (direction is not null &&
-            FilteredDirections.Contains(direction))
+        if (destination == PageId.Course)
+            SelectedDirection ??= Directions.FirstOrDefault();
+
+        if (destination == PageId.Directions && SelectedDirection is { } selected &&
+            !FilteredDirections.Contains(selected))
         {
-            SelectedDirection = direction;
+            SearchText = "";
+            SelectedFilter = "Все";
+            SelectedDirection = selected;
         }
-    }
 
-    [RelayCommand]
-    private void Navigate(string? destination)
-    {
-        if (!string.IsNullOrWhiteSpace(destination))
-            PageTitle = destination;
-    }
-
-    [RelayCommand]
-    private void ToggleTheme()
-    {
-        var dictionaries =
-            Application.Current.Resources.MergedDictionaries;
-
-        var current = dictionaries.FirstOrDefault(
-            d => d.Source?.OriginalString.Contains("Themes/") == true);
-
-        var isDark = current?.Source?.OriginalString.EndsWith(
-            "Dark.xaml",
-            StringComparison.OrdinalIgnoreCase) == true;
-
-        dictionaries.Clear();
-
-        dictionaries.Add(new ResourceDictionary
-        {
-            Source = new Uri(
-                isDark
-                    ? "Resources/Themes/Light.xaml"
-                    : "Resources/Themes/Dark.xaml",
-                UriKind.Relative)
-        });
+        CurrentPage = destination;
     }
 }
